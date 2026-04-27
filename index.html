@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Pro | Reserve seu horário</title>
+    <meta name="description" content="Sistema de agendamento online rápido e prático com confirmação via WhatsApp.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container animate-fade">
+        <header class="header">
+            <h1>Agendamento Pro</h1>
+            <p>Escolha seu serviço e reserve em segundos</p>
+        </header>
+
+        <main class="glass-card">
+            <!-- Progress Indicator -->
+            <div class="steps">
+                <div class="step active" id="step-dot-1"></div>
+                <div class="step" id="step-dot-2"></div>
+                <div class="step" id="step-dot-3"></div>
+            </div>
+
+            <!-- Step 1: Service Selection -->
+            <section id="step-1" class="step-content active">
+                <h2 style="margin-bottom: 1.5rem; text-align: center;">Qual serviço você deseja?</h2>
+                <div class="selection-grid" id="services-list">
+                    <!-- Services will be injected by JS -->
+                    <div class="selection-item" onclick="selectService('Corte Masculino', 'R$ 50,00', this)">
+                        <i class="fa-solid fa-scissors" style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);"></i>
+                        <h3>Corte</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">R$ 50,00</p>
+                    </div>
+                    <div class="selection-item" onclick="selectService('Barba Completa', 'R$ 30,00', this)">
+                        <i class="fa-solid fa-razor-blade" style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--secondary);"></i>
+                        <h3>Barba</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">R$ 30,00</p>
+                    </div>
+                    <div class="selection-item" onclick="selectService('Corte + Barba', 'R$ 70,00', this)">
+                        <i class="fa-solid fa-user-tie" style="font-size: 1.5rem; margin-bottom: 1rem; color: #a855f7;"></i>
+                        <h3>Combo</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">R$ 70,00</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" id="next-to-2" disabled onclick="goToStep(2)">Continuar</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Date & Time Selection -->
+            <section id="step-2" class="step-content">
+                <h2 style="margin-bottom: 1.5rem; text-align: center;">Quando?</h2>
+                
+                <div class="form-group">
+                    <label for="date-picker">Selecione o Dia</label>
+                    <input type="date" id="date-picker" onchange="loadAvailableTimes()">
+                </div>
+
+                <label>Horários Disponíveis</label>
+                <div class="selection-grid" id="times-list" style="grid-template-columns: repeat(3, 1fr);">
+                    <!-- Times will be injected by JS -->
+                    <div class="selection-item" style="padding: 0.75rem;" onclick="selectTime('09:00', this)">09:00</div>
+                    <div class="selection-item" style="padding: 0.75rem;" onclick="selectTime('10:00', this)">10:00</div>
+                    <div class="selection-item" style="padding: 0.75rem;" onclick="selectTime('11:00', this)">11:00</div>
+                    <div class="selection-item" style="padding: 0.75rem;" onclick="selectTime('14:00', this)">14:00</div>
+                    <div class="selection-item" style="padding: 0.75rem;" onclick="selectTime('15:00', this)">15:00</div>
+                    <div class="selection-item" style="padding: 0.75rem;" onclick="selectTime('16:00', this)">16:00</div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-outline" onclick="goToStep(1)">Voltar</button>
+                    <button class="btn btn-primary" id="next-to-3" disabled onclick="goToStep(3)">Continuar</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Contact Details -->
+            <section id="step-3" class="step-content">
+                <h2 style="margin-bottom: 1.5rem; text-align: center;">Quase lá!</h2>
+                
+                <div class="form-group">
+                    <label for="client-name">Nome Completo</label>
+                    <input type="text" id="client-name" placeholder="Seu nome" oninput="validateStep3()">
+                </div>
+
+                <div class="form-group">
+                    <label for="client-phone">WhatsApp</label>
+                    <input type="tel" id="client-phone" placeholder="(00) 00000-0000" oninput="validateStep3()">
+                </div>
+
+                <div id="booking-summary" style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Resumo do Agendamento:</p>
+                    <p id="summary-text" style="font-weight: 500; margin-top: 0.5rem;"></p>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="goToStep(2)">Voltar</button>
+                    <button class="btn btn-primary" id="confirm-booking" disabled onclick="confirmBooking()">
+                        <i class="fa-brands fa-whatsapp"></i> Confirmar no WhatsApp
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer style="text-align: center; margin-top: 2rem; color: var(--text-muted); font-size: 0.8rem;">
+            &copy; 2026 Agendamento Pro. Todos os direitos reservados.
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
